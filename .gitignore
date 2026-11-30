@@ -1,0 +1,10 @@
+# Internal documentation & separate studio folder (excluded from public landing page repo)
+docs/
+video-studio/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

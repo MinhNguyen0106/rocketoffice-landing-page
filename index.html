@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RocketOffice — Nền tảng AI-Office thế hệ mới | Rocket Global Technology</title>
+    <meta name="description"
+        content="Bộ Rocket Office — Hệ sinh thái văn phòng AI toàn diện của người Việt (AI Docs, AI Sheets, AI Slides, AI Markdown, AI PDF, AI Workspace HQ). Hoàn toàn miễn phí phiên bản thông thường, cập nhật và bảo hành trọn đời." />
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#0A0A0A',
+                        emeraldBrand: '#059669',
+                        surface: '#F8F9FA',
+                        borderSubtle: '#E5E7EB',
+                        docs: '#2563EB',
+                        sheets: '#16A34A',
+                        slides: '#DC2626',
+                        markdown: '#7C3AED',
+                        pdf: '#DC2626',
+                        hq: '#0284C7',
+                    },
+                    boxShadow: {
+                        'app': '0 24px 64px -16px rgba(10, 10, 10, 0.14), 0 4px 16px -4px rgba(10, 10, 10, 0.06)',
+                        'card': '0 1px 2px rgba(10, 10, 10, 0.04)',
+                        'card-hover': '0 12px 28px -8px rgba(10, 10, 10, 0.09)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #0A0A0A;
+            background-color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        .thin-scroll::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+
+        .thin-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background: #E5E7EB;
+            border-radius: 9999px;
+        }
+
+        .thin-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D1D5DB;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-panel {
+            animation: fadeSlideUp 0.24s ease-out forwards;
+        }
+
+        section[id],
+        div[id="hero-preview"] {
+            scroll-margin-top: 5rem;
+        }
+
+        .screenshot-zoom {
+            cursor: zoom-in;
+            transition: transform 0.25s ease;
+        }
+
+        .screenshot-zoom:hover {
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-white">
+
+    <!-- ==================== 1. STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-[#E5E7EB]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Left: Authentic RocketOffice Mark + Brand Name -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span
+                    class="w-8 h-8 rounded-lg bg-[#0A0A0A] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 4H14.5C17.5376 4 20 6.46243 20 9.5C20 12.1 18.2 14.25 15.75 14.85L20 20H15.2L11.4 15H9V20H5V4ZM9 7.5V11.5H14C15.1046 11.5 16 10.6046 16 9.5C16 8.39543 15.1046 7.5 14 7.5H9Z"
+                            fill="#FFFFFF" />
+                    </svg>
+                </span>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-base tracking-tight text-[#0A0A0A] block">RocketOffice</span>
+                    <span class="text-[10px] font-medium text-neutral-500 block -mt-0.5">by Rocket Global</span>
+                </div>
+            </a>
+
+            <!-- Center: Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-neutral-600">
+                <a href="#hero-preview" class="hover:text-[#0A0A0A] transition-colors">Giao diện thực tế</a>
+                <a href="#showcase" class="hover:text-[#0A0A0A] transition-colors">6 Phân hệ AI</a>
+                <a href="#bento" class="hover:text-[#0A0A0A] transition-colors">Hiệu năng Desktop</a>
+                <a href="#community" class="hover:text-[#0A0A0A] transition-colors">Miễn phí trọn đời</a>
+                <a href="#ecosystem" class="hover:text-[#0A0A0A] transition-colors">Hệ sinh thái Rocket Global</a>
+            </nav>
+
+            <!-- Right: Actions -->
+            <div class="hidden md:flex items-center gap-2.5">
+                <button onclick="openConsultModal()"
+                    class="px-3.5 py-2 text-sm font-medium text-neutral-700 hover:text-[#0A0A0A] hover:bg-[#F8F9FA] rounded-lg transition-colors">
+                    Tư vấn Doanh nghiệp
+                </button>
+                <button onclick="openDownloadModal()"
+                    class="px-4 py-2 text-sm font-semibold text-white bg-[#0A0A0A] hover:bg-neutral-800 rounded-lg transition-all shadow-sm flex items-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Tải miễn phí
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+                class="md:hidden p-2 rounded-lg text-neutral-700 hover:bg-[#F8F9FA]" aria-label="Mở menu">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#E5E7EB] px-4 py-4 space-y-3">
+            <div class="flex flex-col space-y-1.5 text-sm font-medium text-neutral-700">
+                <a href="#hero-preview" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[#F8F9FA]">Giao diện thực tế</a>
+                <a href="#showcase" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[#F8F9FA]">6 Phân hệ AI</a>
+                <a href="#bento" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[#F8F9FA]">Hiệu năng Desktop</a>
+                <a href="#community" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[#F8F9FA]">Miễn phí trọn đời</a>
+                <a href="#ecosystem" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-[#F8F9FA]">Hệ sinh thái Rocket Global</a>
+            </div>
+            <div class="pt-3 border-t border-[#E5E7EB] flex flex-col gap-2">
+                <button onclick="openConsultModal(); toggleMobileMenu()"
+                    class="w-full py-2.5 text-sm font-medium text-neutral-700 bg-[#F8F9FA] rounded-lg">Tư vấn Doanh nghiệp</button>
+                <button onclick="openDownloadModal(); toggleMobileMenu()"
+                    class="w-full py-2.5 text-sm font-semibold text-white bg-[#0A0A0A] rounded-lg">Tải miễn phí cho Windows</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION + REAL APP SHOWCASE ==================== -->
+        <section class="pt-12 pb-20 lg:pt-18 lg:pb-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Hero Copy -->
+                <div class="max-w-3xl mx-auto text-center">
+                    <div
+                        class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        Sản phẩm người Việt · Tư duy AI First · Miễn phí trọn đời bản thông thường
+                    </div>
+
+                    <h1
+                        class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[#0A0A0A] leading-[1.12] mb-6">
+                        Bộ Rocket Office.<br class="hidden sm:block" />
+                        Hệ sinh thái văn phòng AI toàn diện.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto mb-8">
+                        Sáng tạo bởi đội ngũ kỹ sư <strong class="font-semibold text-[#0A0A0A]">Rocket Global Technology</strong>.
+                        Hợp nhất <strong class="font-semibold text-[#0A0A0A]">AI Docs, AI Sheets, AI Slides, AI Markdown, AI PDF</strong>
+                        và <strong class="font-semibold text-[#0A0A0A]">Bộ chỉ huy AI (Workspace HQ)</strong> vào một ứng dụng desktop đa tab — tích hợp sẵn trợ lý
+                        <strong class="font-semibold text-[#0A0A0A]">RocketOffice AI</strong> hỗ trợ tiếng Việt.
+                    </p>
+
+                    <!-- Hero CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+                        <button onclick="openDownloadModal()"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#0A0A0A] hover:bg-neutral-800 text-white font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2.5">
+                            <i data-lucide="monitor-down" class="w-4 h-4"></i>
+                            Tải miễn phí trọn đời (.exe)
+                        </button>
+                        <a href="#showcase"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-[#F8F9FA] text-[#0A0A0A] border border-[#E5E7EB] font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-neutral-500"></i>
+                            Xem 6 phân hệ thực tế
+                        </a>
+                    </div>
+
+                    <!-- Community Commitment Strip -->
+                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-neutral-500 mb-12">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            Miễn phí hoàn toàn bản thông thường
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            Cập nhật &amp; bảo hành trọn đời không tính phí
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            Tùy chọn mô hình AI linh hoạt
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hero Preview Switcher: Interactive Sandbox (Default) vs Real Screenshot -->
+                <div id="hero-preview" class="max-w-6xl mx-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB]">
+                            <button id="hero-mode-interactive" onclick="setHeroMode('interactive')"
+                                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#0A0A0A] shadow-sm transition-all flex items-center gap-1.5">
+                                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                Mô phỏng thao tác đa tab
+                            </button>
+                            <button id="hero-mode-real" onclick="setHeroMode('real')"
+                                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:text-[#0A0A0A] transition-all flex items-center gap-1.5">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                Ảnh chụp thực tế ứng dụng
+                            </button>
+                        </div>
+                        <span class="text-xs text-neutral-500 hidden sm:inline">
+                            Bấm trực tiếp các tab, bộ lọc hoặc chuyển sang ảnh chụp thực tế từ app
+                        </span>
+                    </div>
+
+                    <!-- Mode 1: Real Screenshot Gallery Frame -->
+                    <div id="hero-real-view"
+                        class="hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-app overflow-hidden animate-panel">
+                        <!-- Window Chrome Header -->
+                        <div
+                            class="flex items-center justify-between px-4 py-2.5 bg-[#F8F9FA] border-b border-[#E5E7EB] text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                                <span class="ml-2 font-semibold text-[#0A0A0A]">RocketOffice Desktop — Màn hình trung tâm</span>
+                            </div>
+                            <button
+                                onclick="openLightbox('assets/screenshots/01-home.png', 'Màn hình trung tâm RocketOffice — Truy cập nhanh 6 phân hệ AI, quản lý dự án và mở trực tiếp file Local')"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E5E7EB] hover:border-[#0A0A0A] text-[11px] font-medium text-neutral-700 transition-colors">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                Phóng to ảnh
+                            </button>
+                        </div>
+
+                        <!-- Real Home Screenshot -->
+                        <div class="bg-[#F8F9FA] overflow-hidden">
+                            <img src="assets/screenshots/01-home.png"
+                                alt="Màn hình trung tâm ứng dụng RocketOffice Desktop thực tế"
+                                onclick="openLightbox('assets/screenshots/01-home.png', 'Màn hình trung tâm RocketOffice — Truy cập nhanh 6 phân hệ AI, quản lý dự án và mở trực tiếp file Local')"
+                                class="w-full h-auto block screenshot-zoom" />
+                        </div>
+
+                        <!-- Quick Jump Strip below Real Screenshot -->
+                        <div
+                            class="px-4 py-3 bg-white border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 text-xs">
+                            <span class="text-neutral-500 font-medium">Bấm để xem ảnh chụp thực tế từng phân hệ:</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button onclick="jumpToShowcase('docs')"
+                                    class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#2563EB] hover:bg-blue-100 font-semibold transition-colors">AI Docs</button>
+                                <button onclick="jumpToShowcase('sheets')"
+                                    class="px-2.5 py-1 rounded-lg bg-green-50 text-[#16A34A] hover:bg-green-100 font-semibold transition-colors">AI Sheets</button>
+                                <button onclick="jumpToShowcase('slides')"
+                                    class="px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] hover:bg-red-100 font-semibold transition-colors">AI Slides</button>
+                                <button onclick="jumpToShowcase('markdown')"
+                                    class="px-2.5 py-1 rounded-lg bg-purple-50 text-[#7C3AED] hover:bg-purple-100 font-semibold transition-colors">AI Markdown</button>
+                                <button onclick="jumpToShowcase('pdf')"
+                                    class="px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] hover:bg-red-100 font-semibold transition-colors">AI PDF</button>
+                                <button onclick="jumpToShowcase('hq')"
+                                    class="px-2.5 py-1 rounded-lg bg-sky-50 text-[#0284C7] hover:bg-sky-100 font-semibold transition-colors">AI Workspace HQ</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2: Interactive Multi-Tab Desktop Sandbox -->
+                    <div id="hero-interactive-view"
+                        class="relative rounded-2xl border border-[#E5E7EB] bg-white shadow-app overflow-hidden animate-panel">
+                        <!-- Top Desktop Menu Bar -->
+                        <div
+                            class="flex items-center justify-between px-4 py-1.5 bg-[#F8F9FA] border-b border-[#E5E7EB] text-[11px] text-neutral-600 select-none">
+                            <div class="flex items-center gap-4">
+                                <div class="flex items-center gap-1.5 font-semibold text-[#0A0A0A]">
+                                    <span class="w-4 h-4 rounded bg-[#0A0A0A] text-white text-[9px] font-bold flex items-center justify-center">R</span>
+                                    <span>RocketOffice</span>
+                                </div>
+                                <div class="hidden sm:flex items-center gap-3.5 text-neutral-500">
+                                    <span class="hover:text-[#0A0A0A] cursor-pointer">File</span>
+                                    <span class="hover:text-[#0A0A0A] cursor-pointer">Edit</span>
+                                    <span class="hover:text-[#0A0A0A] cursor-pointer">Window</span>
+                                    <span class="hover:text-[#0A0A0A] cursor-pointer">Help</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 text-neutral-400">
+                                <span class="w-2.5 h-0.5 bg-neutral-400 inline-block"></span>
+                                <span class="w-2.5 h-2.5 border border-neutral-400 inline-block"></span>
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Browser-style Tab Bar -->
+                        <div
+                            class="flex items-center gap-1 px-2 pt-1.5 bg-[#F1F3F5] border-b border-[#E5E7EB] overflow-x-auto thin-scroll">
+                            <div id="mockup-tabs-container" class="flex items-center gap-1"></div>
+                            <button onclick="addMockupTab()" title="Mở tab mới"
+                                class="p-1.5 mb-1 rounded-md text-neutral-500 hover:text-[#0A0A0A] hover:bg-neutral-200/70 transition-colors flex-shrink-0">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Desktop App Body -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[480px] bg-white">
+                            <!-- Left Sidebar -->
+                            <aside
+                                class="lg:col-span-3 xl:col-span-2 bg-[#FAFAFA] border-b lg:border-b-0 lg:border-r border-[#E5E7EB] p-4 flex flex-col justify-between">
+                                <div class="space-y-5">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="w-6 h-6 rounded-md bg-[#0A0A0A] text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">R</span>
+                                        <div>
+                                            <div class="text-xs font-bold text-[#0A0A0A] leading-tight">RocketOffice</div>
+                                            <div class="text-[10px] text-neutral-500 leading-tight mt-0.5">Nền tảng AI-Office thế hệ mới</div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1 text-xs">
+                                        <button onclick="filterMockupFiles('all')"
+                                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-neutral-200/70 text-[#0A0A0A] font-medium">
+                                            <span class="flex items-center gap-2"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Recent</span>
+                                            <span class="text-[10px] text-neutral-500 font-semibold">6</span>
+                                        </button>
+                                        <button onclick="showToast('Đã lọc các tài liệu được gắn dấu sao (Starred).')"
+                                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-neutral-600 hover:bg-neutral-100 font-medium transition-colors">
+                                            <span class="flex items-center gap-2"><i data-lucide="star" class="w-3.5 h-3.5"></i> Starred</span>
+                                            <span class="text-[10px] text-neutral-400">2</span>
+                                        </button>
+                                        <button onclick="showToast('Kết nối đồng bộ Cloud Workspace.')"
+                                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-neutral-600 hover:bg-neutral-100 font-medium transition-colors">
+                                            <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Cloud</span>
+                                            <i data-lucide="external-link" class="w-3 h-3 text-neutral-400"></i>
+                                        </button>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <div class="flex items-center justify-between px-2.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
+                                            <span>Projects</span>
+                                            <i data-lucide="plus" class="w-3 h-3 cursor-pointer hover:text-[#0A0A0A]"></i>
+                                        </div>
+                                        <div class="space-y-1 text-xs">
+                                            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-neutral-700 hover:bg-neutral-100 cursor-pointer">
+                                                <span class="flex items-center gap-2 truncate"><i data-lucide="folder" class="w-3.5 h-3.5 text-neutral-400"></i> Default project</span>
+                                                <span class="text-[10px] text-neutral-400">3</span>
+                                            </div>
+                                            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-neutral-700 hover:bg-neutral-100 cursor-pointer">
+                                                <span class="flex items-center gap-2 truncate"><i data-lucide="folder" class="w-3.5 h-3.5 text-[#0284C7]"></i> Q4 Operations</span>
+                                                <span class="text-[10px] text-neutral-400">3</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-4 mt-6 border-t border-[#E5E7EB]">
+                                    <button onclick="openDownloadModal()"
+                                        class="w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-xs text-neutral-600 hover:bg-neutral-100 transition-colors">
+                                        <span class="flex items-center gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-neutral-200 flex items-center justify-center text-[10px] font-bold text-neutral-700">G</span>
+                                            Guest
+                                        </span>
+                                        <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-neutral-400"></i>
+                                    </button>
+                                </div>
+                            </aside>
+
+                            <!-- Main Workspace -->
+                            <div class="lg:col-span-9 xl:col-span-10 p-5 sm:p-7 flex flex-col">
+                                <div class="mb-6">
+                                    <h2 class="text-xl sm:text-2xl font-display font-bold text-[#0A0A0A] tracking-tight">Good evening.</h2>
+                                    <p class="text-base sm:text-lg text-neutral-600 font-medium">Feeling creative?</p>
+                                </div>
+
+                                <!-- 7 Quick Action Module Cards -->
+                                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-2.5 mb-7">
+                                    <button onclick="jumpToShowcase('docs')"
+                                        class="group text-left p-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#2563EB] hover:shadow-card-hover transition-all">
+                                        <div class="w-7 h-7 rounded-lg bg-[#2563EB] text-white flex items-center justify-center font-bold text-xs mb-2.5">W</div>
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-xs font-semibold text-[#0A0A0A] group-hover:text-[#2563EB]">AI Docs</span>
+                                            <span class="text-[9px] font-bold px-1 py-0.5 rounded bg-blue-50 text-[#2563EB]">AI</span>
+                                        </div>
+                                        <div class="text-[10px] text-neutral-400 mt-0.5">.docx</div>
+                                    </button>
+                                    <button onclick="jumpToShowcase('sheets')"
+                                        class="group text-left p-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#16A34A] hover:shadow-card-hover transition-all">
+                                        <div class="w-7 h-7 rounded-lg bg-[#16A34A] text-white flex items-center justify-center font-bold text-xs mb-2.5">X</div>
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-xs font-semibold text-[#0A0A0A] group-hover:text-[#16A34A]">AI Sheets</span>
+                                            <span class="text-[9px] font-bold px-1 py-0.5 rounded bg-green-50 text-[#16A34A]">AI</span>
+                                        </div>
+                                        <div class="text-[10px] text-neutral-400 mt-0.5">.xlsx</div>
+                                    </button>
+                                    <button onclick="jumpToShowcase('slides')"
+                                        class="group text-left p-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#DC2626] hover:shadow-card-hover transition-all">
+                                        <div class="w-7 h-7 rounded-lg bg-[#DC2626] text-white flex items-center justify-center font-bold text-xs mb-2.5">P</div>
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-xs font-semibold text-[#0A0A0A] group-hover:text-[#DC2626]">AI Slides</span>
+                                            <span class="text-[9px] font-bold px-1 py-0.5 rounded bg-red-50 text-[#DC2626]">AI</span>
+                                        </div>
+                                        <div class="text-[10px] text-neutral-400 mt-0.5">.pptx</div>
+                                    </button>
+                                    <button onclick="jumpToShowcase('markdown')"
+                                        class="group text-left p-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#7C3AED] hover:shadow-card-hover transition-all">
+                                        <div class="w-7 h-7 rounded-lg bg-[#7C3AED] text-white flex items-center justify-center font-bold text-[11px] mb-2.5">M↓</div>
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-xs font-semibold text-[#0A0A0A] group-hover:text-[#7C3AED]">AI Markdown</span>
+                                            <span class="text-[9px] font-bold px-1 py-0.5 rounded bg-purple-50 text-[#7C3AED]">AI</span>
+                                        </div>
+                                        <div class="text-[10px] text-neutral-400 mt-0.5">.md</div>
+                                    </button>
+                                    <button onclick="jumpToShowcase('pdf')"
+                                        class="group text-left p-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#DC2626] hover:shadow-card-hover transition-all">
+                                        <div class="w-7 h-7 rounded-lg bg-[#DC2626] text-white flex items-center justify-center mb-2.5">
+                                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-xs font-semibold text-[#0A0A0A] group-hover:text-[#DC2626]">AI PDF</span>
+                                            <span class="text-[9px] font-bold px-1 py-0.5 rounded bg-red-50 text-[#DC2626]">AI</span>
+                                        </div>
+                                        <div class="text-[10px] text-neutral-400 mt-0.5">.pdf</div>
+                                    </button>
+                                    <button onclick="showToast('Hỗ trợ mở trực tiếp file .docx / .xlsx / .xlsm / .xls / .csv / .pptx / .pdf / .md')"
+                                        class="group text-left p-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#0A0A0A] hover:shadow-card-hover transition-all">
+                                        <div class="w-7 h-7 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-neutral-600 flex items-center justify-center mb-2.5">
+                                            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                        <div class="text-xs font-semibold text-[#0A0A0A]">Open Local File</div>
+                                        <div class="text-[10px] text-neutral-400 mt-0.5 truncate">.docx / .xlsx / .pdf</div>
+                                    </button>
+                                    <button onclick="jumpToShowcase('hq')"
+                                        class="group text-left p-3 rounded-xl border border-sky-200 bg-sky-50/40 hover:border-[#0284C7] hover:shadow-card-hover transition-all col-span-2 sm:col-span-1">
+                                        <div class="w-7 h-7 rounded-lg bg-[#0284C7] text-white flex items-center justify-center mb-2.5">
+                                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-xs font-semibold text-[#0A0A0A] group-hover:text-[#0284C7]">AI Workspace</span>
+                                            <span class="text-[9px] font-bold px-1 py-0.5 rounded bg-[#0284C7] text-white">HQ</span>
+                                        </div>
+                                        <div class="text-[10px] text-neutral-500 mt-0.5">Bộ chỉ huy AI</div>
+                                    </button>
+                                </div>
+
+                                <!-- Filter Pills + Recent Files Header -->
+                                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                    <div id="mockup-filter-pills"
+                                        class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB]">
+                                        <button data-filter="all" onclick="filterMockupFiles('all')"
+                                            class="filter-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-[#0A0A0A] shadow-sm transition-all">All</button>
+                                        <button data-filter="docs" onclick="filterMockupFiles('docs')"
+                                            class="filter-pill px-3 py-1 rounded-lg text-xs font-medium text-neutral-600 hover:text-[#0A0A0A] transition-all">Docs</button>
+                                        <button data-filter="sheets" onclick="filterMockupFiles('sheets')"
+                                            class="filter-pill px-3 py-1 rounded-lg text-xs font-medium text-neutral-600 hover:text-[#0A0A0A] transition-all">Sheets</button>
+                                        <button data-filter="slides" onclick="filterMockupFiles('slides')"
+                                            class="filter-pill px-3 py-1 rounded-lg text-xs font-medium text-neutral-600 hover:text-[#0A0A0A] transition-all">Slides</button>
+                                        <button data-filter="pdf" onclick="filterMockupFiles('pdf')"
+                                            class="filter-pill px-3 py-1 rounded-lg text-xs font-medium text-neutral-600 hover:text-[#0A0A0A] transition-all">PDF</button>
+                                        <button data-filter="markdown" onclick="filterMockupFiles('markdown')"
+                                            class="filter-pill px-3 py-1 rounded-lg text-xs font-medium text-neutral-600 hover:text-[#0A0A0A] transition-all">Markdown</button>
+                                    </div>
+                                    <span id="recent-files-meta" class="text-xs text-neutral-400 font-medium">Recent • 6 files</span>
+                                </div>
+
+                                <!-- Dynamic Recent Files List -->
+                                <div id="mockup-files-list"
+                                    class="divide-y divide-[#E5E7EB] border border-[#E5E7EB] rounded-xl overflow-hidden bg-white">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. INTERACTIVE 6-MODULE APP SHOWCASE (REAL SCREENSHOTS) ==================== -->
+        <section id="showcase" class="py-20 lg:py-24 bg-[#F8F9FA] border-y border-[#E5E7EB]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="max-w-3xl mx-auto text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">6 Phân hệ cốt lõi trong Rocket Office</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-[#0A0A0A] tracking-tight mt-2 mb-4">
+                        Trải nghiệm thực tế từng công cụ tích hợp RocketOffice AI.
+                    </h2>
+                    <p class="text-neutral-600 text-base">
+                        Từ màn hình khởi đầu thống nhất, mở nhanh từng phân hệ chuyên biệt tích hợp trợ lý <strong>RocketOffice AI</strong> ngay trên thanh công cụ và bảng điều khiển bên trái, hỗ trợ tiếng Việt cùng khả năng tùy chọn mô hình AI linh hoạt.
+                    </p>
+                </div>
+
+                <!-- 6 Interactive Horizontal Tabs -->
+                <div class="flex items-center justify-start lg:justify-center gap-2 overflow-x-auto thin-scroll pb-3 mb-8">
+                    <button onclick="switchShowcaseTab('docs')" data-tab="docs"
+                        class="showcase-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
+                        AI Docs (.docx)
+                    </button>
+                    <button onclick="switchShowcaseTab('sheets')" data-tab="sheets"
+                        class="showcase-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#16A34A]"></span>
+                        AI Sheets (.xlsx)
+                    </button>
+                    <button onclick="switchShowcaseTab('slides')" data-tab="slides"
+                        class="showcase-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#DC2626]"></span>
+                        AI Slides (.pptx)
+                    </button>
+                    <button onclick="switchShowcaseTab('markdown')" data-tab="markdown"
+                        class="showcase-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#7C3AED]"></span>
+                        AI Markdown (.md)
+                    </button>
+                    <button onclick="switchShowcaseTab('pdf')" data-tab="pdf"
+                        class="showcase-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#DC2626]"></span>
+                        AI PDF (.pdf)
+                    </button>
+                    <button onclick="switchShowcaseTab('hq')" data-tab="hq"
+                        class="showcase-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all whitespace-nowrap">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>
+                        AI Workspace HQ
+                    </button>
+                </div>
+
+                <!-- Showcase Content Grid: Left Details + Right Real App Screenshot -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+                    <!-- Left Info Panel -->
+                    <div id="showcase-info"
+                        class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-card flex flex-col justify-between">
+                    </div>
+
+                    <!-- Right Real Screenshot / Interactive HQ Frame -->
+                    <div id="showcase-screen"
+                        class="lg:col-span-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-app overflow-hidden min-h-[440px] flex flex-col">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. BENTO GRID (DESKTOP & LOCAL FILES) ==================== -->
+        <section id="bento" class="py-20 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-neutral-500">Tư duy AI First · Tốc độ Desktop</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-[#0A0A0A] tracking-tight mt-2 mb-3">
+                        Thiết kế cho hệ sinh thái file trên máy và thói quen làm việc của người Việt.
+                    </h2>
+                    <p class="text-neutral-600">
+                        Không cần mở rời rạc nhiều phần mềm văn phòng hay copy-paste thủ công sang công cụ AI bên ngoài. Mọi tác vụ soạn thảo, bảng tính, trình chiếu và đọc PDF diễn ra trong một không gian tab thống nhất.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <!-- Card 1: Multi-tab Workspace -->
+                    <div class="md:col-span-7 bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div class="mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center mb-4">
+                                <i data-lucide="layers" class="w-5 h-5 text-[#0A0A0A]"></i>
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-[#0A0A0A] mb-2">Không gian đa tab thống nhất</h3>
+                            <p class="text-sm text-neutral-600 leading-relaxed">
+                                Mở song song tài liệu Word, bảng tính Excel, bản trình chiếu, ghi chú Markdown và PDF trong cùng một cửa sổ. Chuyển đổi qua lại tức thì và quản lý mọi tệp theo từng dự án.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-xl border border-[#E5E7EB] p-3.5 shadow-sm">
+                            <div class="flex items-center gap-1.5 overflow-x-auto pb-2.5 border-b border-[#E5E7EB] text-[11px]">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-[#2563EB] font-semibold whitespace-nowrap">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span> De_xuat_du_an.docx
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8F9FA] text-neutral-600 font-medium whitespace-nowrap">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span> Bao_cao_quy.xlsx
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8F9FA] text-neutral-600 font-medium whitespace-nowrap">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#DC2626]"></span> Tai_lieu_hop_dong.pdf
+                                </span>
+                            </div>
+                            <div class="mt-3 flex items-center justify-between text-xs text-neutral-500">
+                                <span>Tích hợp trực tiếp thanh công cụ AI &amp; bảng điều khiển bên trái</span>
+                                <span class="font-semibold text-emerald-700">6 phân hệ / 1 cửa sổ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Local Files -->
+                    <div class="md:col-span-5 bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div class="mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center mb-4">
+                                <i data-lucide="hard-drive" class="w-5 h-5 text-[#0A0A0A]"></i>
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-[#0A0A0A] mb-2">Mở trực tiếp mọi file Local</h3>
+                            <p class="text-sm text-neutral-600 leading-relaxed">
+                                Mở nhanh tài liệu nội bộ có sẵn trên máy tính mà không cần chuyển đổi định dạng hay upload thủ công lên trình duyệt.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-xs font-bold text-[#2563EB]">.docx</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-xs font-bold text-[#16A34A]">.xlsx</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-xs font-bold text-[#16A34A]">.xlsm</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-xs font-bold text-[#16A34A]">.xls</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-xs font-bold text-neutral-700">.csv</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-xs font-bold text-[#DC2626]">.pptx</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-xs font-bold text-[#7C3AED]">.md</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] text-xs font-bold text-[#DC2626]">.pdf</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Projects & Organization -->
+                    <div class="md:col-span-6 bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl p-6 sm:p-8">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center mb-4">
+                            <i data-lucide="folder-kanban" class="w-5 h-5 text-[#0A0A0A]"></i>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-[#0A0A0A] mb-2">Quản lý tập trung theo Projects</h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed mb-5">
+                            Gom toàn bộ tài liệu, bảng tính, slide và PDF của từng dự án vào một Project duy nhất. Lọc nhanh theo loại file, theo dõi tệp gần đây (Recent) và gắn dấu sao (Starred).
+                        </p>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-white border border-[#E5E7EB] rounded-xl p-3 flex items-center gap-2.5">
+                                <i data-lucide="folder" class="w-4 h-4 text-[#0284C7]"></i>
+                                <div>
+                                    <div class="font-semibold text-[#0A0A0A]">Phân nhóm Project</div>
+                                    <div class="text-[11px] text-neutral-400">Quản lý tài liệu tập trung</div>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-[#E5E7EB] rounded-xl p-3 flex items-center gap-2.5">
+                                <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
+                                <div>
+                                    <div class="font-semibold text-[#0A0A0A]">Recent &amp; Starred</div>
+                                    <div class="text-[11px] text-neutral-400">Truy cập 1 chạm</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Vietnamese RocketOffice AI + Flexible Model -->
+                    <div class="md:col-span-6 bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl p-6 sm:p-8">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center mb-4">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-[#0A0A0A] mb-2">Trợ lý RocketOffice AI tiếng Việt &amp; tùy chọn mô hình</h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed mb-5">
+                            Bảng trợ lý AI luôn sẵn sàng bên trái mỗi phân hệ với các nút tác vụ nhanh (<em>AI Summarize, AI Polish, AI Format, AI Check, AI Analyze, AI Beautify, AI Key Points</em>) và cho phép chọn mô hình AI phù hợp từng công việc.
+                        </p>
+                        <div class="bg-white border border-[#E5E7EB] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">Tiếng Việt</span>
+                                <span class="px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 font-medium">Chế độ Tự động</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-[#0284C7] font-semibold">Tùy chọn Model linh hoạt</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Multi-Provider AI Connection (Full Width with Real Settings Screenshot) -->
+                    <div class="md:col-span-12 bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl p-6 sm:p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                            <div class="lg:col-span-5 space-y-4">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5E7EB] text-[11px] font-semibold text-neutral-700">
+                                    <i data-lucide="plug-zap" class="w-3.5 h-3.5 text-[#0284C7]"></i>
+                                    Multi-Provider AI · BYOK &amp; Local Ollama
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-display font-bold text-[#0A0A0A] leading-snug">
+                                    Kết nối linh hoạt nhiều tài khoản &amp; nhà cung cấp AI khác nhau
+                                </h3>
+                                <p class="text-sm text-neutral-600 leading-relaxed">
+                                    Không bị giới hạn trong một mô hình duy nhất. Ngay trong mục <strong>Settings → AI Model</strong>, bạn có thể dùng ngay <strong>RocketAI / RocketAI FREE</strong> (không cần API key), chạy hoàn toàn cục bộ với <strong>Ollama (Local)</strong> hoặc kết nối tài khoản API riêng từ các hãng AI hàng đầu kèm kiểm tra kết nối trực tiếp (<em>Test connection</em>).
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="px-2.5 py-1 rounded-lg bg-[#0A0A0A] text-white text-[11px] font-semibold">RocketAI</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">RocketAI FREE</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-[#0A0A0A] text-[11px] font-semibold">Ollama (Local)</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-neutral-700 text-[11px] font-semibold">Claude</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-neutral-700 text-[11px] font-semibold">Gemini</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-neutral-700 text-[11px] font-semibold">OpenAI</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-neutral-700 text-[11px] font-semibold">DeepSeek</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-neutral-700 text-[11px] font-semibold">Kimi</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-neutral-700 text-[11px] font-semibold">GLM</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-neutral-700 text-[11px] font-semibold">Qwen</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-neutral-700 text-[11px] font-semibold">Doubao</span>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7">
+                                <div class="rounded-xl border border-[#E5E7EB] bg-white shadow-card overflow-hidden">
+                                    <div class="px-3.5 py-2 bg-white border-b border-[#E5E7EB] flex items-center justify-between text-xs">
+                                        <span class="font-semibold text-[#0A0A0A] flex items-center gap-1.5">
+                                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#0284C7]"></i>
+                                            Settings → AI Model (Ảnh thực tế từ ứng dụng)
+                                        </span>
+                                        <button
+                                            onclick="openLightbox('assets/screenshots/07-ai-model-settings.png', 'RocketOffice Settings → AI Model: Kết nối RocketAI, RocketAI FREE, Ollama (Local), Claude, Gemini, DeepSeek, OpenAI, Kimi, GLM, Qwen, Doubao')"
+                                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#F8F9FA] border border-[#E5E7EB] hover:border-[#0A0A0A] text-[11px] font-medium text-neutral-700 transition-colors">
+                                            <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                            Phóng to
+                                        </button>
+                                    </div>
+                                    <img src="assets/screenshots/07-ai-model-settings.png"
+                                        alt="Cài đặt chọn nhà cung cấp AI Model trong RocketOffice"
+                                        onclick="openLightbox('assets/screenshots/07-ai-model-settings.png', 'RocketOffice Settings → AI Model: Kết nối RocketAI, RocketAI FREE, Ollama (Local), Claude, Gemini, DeepSeek, OpenAI, Kimi, GLM, Qwen, Doubao')"
+                                        class="w-full h-auto block screenshot-zoom" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. VISUAL COMPARISON ==================== -->
+        <section class="py-20 lg:py-24 bg-[#F8F9FA] border-y border-[#E5E7EB]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-[#0A0A0A] tracking-tight mb-3">
+                        Thay thế quy trình rời rạc bằng một trải nghiệm AI-First liền mạch
+                    </h2>
+                    <p class="text-neutral-600">Sự khác biệt rõ rệt khi chuyển từ bộ công cụ truyền thống sang Bộ Rocket Office.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <!-- Old Way -->
+                    <div class="bg-white/75 border border-[#E5E7EB] rounded-2xl p-7 sm:p-8">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 text-neutral-600 text-xs font-semibold mb-5">
+                            Cách làm việc cũ
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-neutral-800 mb-5">Công cụ văn phòng truyền thống</h3>
+                        <ul class="space-y-4 text-sm text-neutral-600">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="x-circle" class="w-5 h-5 text-neutral-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Chi phí bản quyền cao hàng năm hoặc phải dùng nhiều phần mềm rời rạc cho từng định dạng (Word, Excel, PowerPoint, PDF).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="x-circle" class="w-5 h-5 text-neutral-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Muốn nhờ AI tóm tắt, kiểm tra số liệu hay viết lại phải copy-paste thủ công sang trình duyệt bên ngoài, dễ vỡ định dạng.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="x-circle" class="w-5 h-5 text-neutral-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Tài liệu nằm phân tán khắp các thư mục máy tính, khó theo dõi theo từng dự án cụ thể.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="x-circle" class="w-5 h-5 text-neutral-400 flex-shrink-0 mt-0.5"></i>
+                                <span>Thiếu công cụ soạn Markdown chuyên biệt và không có trung tâm điều phối AI xuyên suốt nhiều tài liệu.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- RocketOffice Way -->
+                    <div class="bg-white border-2 border-[#0A0A0A] rounded-2xl p-7 sm:p-8 shadow-card-hover relative">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0A0A0A] text-white text-xs font-semibold mb-5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            Chuẩn mực AI-Office mới
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-[#0A0A0A] mb-5">Làm việc với Bộ Rocket Office</h3>
+                        <ul class="space-y-4 text-sm text-neutral-800">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Hoàn toàn miễn phí bản thông thường</strong>, đi kèm chính sách cập nhật và bảo hành trọn đời không tính phí.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>RocketOffice AI tích hợp sẵn trong từng định dạng:</strong> AI Polish, AI Check, AI Analyze, AI Beautify, AI Key Points ngay tại chỗ.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>1 cửa sổ đa tab duy nhất:</strong> Mở trực tiếp file Local (<code>.docx, .xlsx, .xlsm, .pptx, .pdf, .md</code>) và quản lý gọn theo Project.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Bộ chỉ huy AI (AI Workspace HQ):</strong> Liên kết tài liệu nội bộ để tổng hợp, đối chiếu và tăng tốc quy trình làm việc.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. COMMUNITY COMMITMENT & ENTERPRISE PATH (AUTHENTIC POLICY) ==================== -->
+        <section id="community" class="py-20 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Cam kết cộng đồng từ Rocket Global Technology</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-[#0A0A0A] tracking-tight mt-2 mb-4">
+                        Miễn phí trọn đời cho cộng đồng. Mở rộng linh hoạt cho doanh nghiệp.
+                    </h2>
+                    <p class="text-neutral-600 text-base">
+                        Được sáng tạo và xây dựng với tư duy <strong>AI First</strong> bởi đội ngũ kỹ sư Việt Nam nhằm xóa bỏ rào cản chi phí bản quyền để mọi người dùng đều tiếp cận được công cụ văn phòng thông minh.
+                    </p>
+                </div>
+
+                <!-- 2 Authentic Cards (Community Free vs Enterprise Ecosystem) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <!-- Community Free Forever Plan -->
+                    <div class="rounded-2xl border-2 border-[#0A0A0A] bg-white p-7 sm:p-8 flex flex-col justify-between shadow-card-hover relative">
+                        <span class="absolute -top-3.5 left-7 px-3.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold tracking-wide">
+                            Cam kết cộng đồng
+                        </span>
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mt-1">
+                                <h3 class="text-xl font-display font-bold text-[#0A0A0A]">Bộ Rocket Office (Bản Thông Thường)</h3>
+                            </div>
+                            <p class="text-xs text-neutral-500 mt-1.5">Dành cho cá nhân, sinh viên, nhân sự văn phòng và cộng đồng người dùng Việt.</p>
+
+                            <div class="mt-6 mb-6 pb-6 border-b border-[#E5E7EB]">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-4xl font-display font-extrabold text-[#0A0A0A]">0đ</span>
+                                    <span class="text-sm font-semibold text-emerald-700">/ Miễn phí trọn đời</span>
+                                </div>
+                                <p class="text-xs text-neutral-500 mt-1">Cập nhật và bảo hành trọn đời không tính phí.</p>
+                            </div>
+
+                            <ul class="space-y-3.5 text-sm text-neutral-700 mb-8">
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                                    <span>Đầy đủ <strong>6 phân hệ cốt lõi:</strong> AI Docs, AI Sheets, AI Slides, AI Markdown, AI PDF và AI Workspace &amp; Local.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                                    <span>Tích hợp trợ lý <strong>RocketOffice AI</strong> tiếng Việt ngay trên thanh công cụ và bảng điều khiển bên trái.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                                    <span>Mở và chỉnh sửa trực tiếp tài liệu nội bộ (<code>.docx, .xlsx, .xlsm, .pptx, .pdf, .md</code>).</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                                    <span>Hỗ trợ tùy chọn mô hình AI linh hoạt và quản lý tập trung theo Projects.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button onclick="openDownloadModal()"
+                            class="w-full py-3.5 rounded-xl bg-[#0A0A0A] hover:bg-neutral-800 text-sm font-semibold text-white transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Tải miễn phí Bộ Rocket Office
+                        </button>
+                    </div>
+
+                    <!-- Enterprise / Ecosystem Consultation -->
+                    <div class="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-7 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E5E7EB] text-[11px] font-semibold text-neutral-700 mb-3">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 text-[#0284C7]"></i>
+                                Triển khai Tổ chức &amp; Doanh nghiệp
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-[#0A0A0A]">Hệ sinh thái AI &amp; Quản trị Doanh nghiệp</h3>
+                            <p class="text-xs text-neutral-500 mt-1.5">Dành cho SME, chuỗi dịch vụ và doanh nghiệp muốn kết nối dữ liệu, quy trình và Nhân viên số AI.</p>
+
+                            <div class="mt-6 mb-6 pb-6 border-b border-[#E5E7EB]">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-3xl font-display font-extrabold text-[#0A0A0A]">Theo phạm vi</span>
+                                </div>
+                                <p class="text-xs text-neutral-500 mt-1">Khảo sát thực tế (Discovery) &amp; đề xuất giải pháp theo quy trình, tích hợp và số lượng người dùng.</p>
+                            </div>
+
+                            <ul class="space-y-3.5 text-sm text-neutral-700 mb-8">
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] flex-shrink-0 mt-0.5"></i>
+                                    <span><strong>Rocket Agent AI (Nhân viên số AI):</strong> Giao việc theo vai trò (Sales/CSKH, Operations...) có phân quyền D0–D4, bộ nhớ &amp; Human Review.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] flex-shrink-0 mt-0.5"></i>
+                                    <span><strong>VTmart POS &amp; ERPNext:</strong> Hợp nhất Bán hàng Offline-First, Kho đa điểm FEFO, Kế toán tự động, P&amp;L thực tế và Hóa đơn điện tử.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] flex-shrink-0 mt-0.5"></i>
+                                    <span><strong>AI &amp; Agent Platform:</strong> Hạ tầng Multi-LLM Gateway, kiểm soát phân quyền, giám sát chất lượng (Observability) và triển khai Cloud/Self-hosted.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] flex-shrink-0 mt-0.5"></i>
+                                    <span><strong>Ninja AI Program:</strong> Đào tạo đội ngũ nội bộ làm chủ AI thực chiến tại 24 Lý Thường Kiệt, Hà Nội.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button onclick="openConsultModal()"
+                            class="w-full py-3.5 rounded-xl bg-white hover:bg-neutral-100 border border-[#E5E7EB] text-sm font-semibold text-[#0A0A0A] transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            Đặt lịch khảo sát &amp; tư vấn
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. ROCKET GLOBAL TECHNOLOGY ECOSYSTEM ==================== -->
+        <section id="ecosystem" class="py-20 lg:py-24 bg-[#F8F9FA] border-t border-[#E5E7EB]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Rocket Global Technology · Agentic Builder Company</span>
+                        <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-[#0A0A0A] tracking-tight mt-2 mb-3">
+                            Từ Bộ công cụ Văn phòng AI đến Hệ sinh thái Doanh nghiệp AI-First
+                        </h2>
+                        <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+                            Bộ Rocket Office là bước khởi đầu cộng đồng trong hệ sinh thái công nghệ của <strong>Công ty Cổ phần Đầu tư Công nghệ Rocket Global AI</strong> — xây dựng trên triết lý <em>"AI First – Human Centric"</em> với 3 giá trị cốt lõi: <strong>Trao quyền · Đột phá · Thịnh vượng</strong>.
+                        </p>
+                    </div>
+                    <a href="https://rokg.ai" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#0A0A0A] text-xs font-semibold text-[#0A0A0A] transition-all self-start lg:self-auto">
+                        Tìm hiểu tại rokg.ai
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- 3 Ecosystem Pillars -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Pillar 1 -->
+                    <div class="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between shadow-card">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold">Khối 01 · Cộng đồng</span>
+                                <i data-lucide="layout-dashboard" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <h3 class="text-lg font-display font-bold text-[#0A0A0A] mb-2">Bộ Rocket Office (AI-Office)</h3>
+                            <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+                                6 phân hệ văn phòng tích hợp AI (Docs, Sheets, Slides, Markdown, PDF, Workspace HQ) hoàn toàn miễn phí bản thông thường, giúp cá nhân và đội ngũ hình thành thói quen làm việc AI-First mỗi ngày.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-[#E5E7EB] text-xs font-medium text-emerald-700">
+                            Miễn phí trọn đời · Phục vụ cộng đồng Việt
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between shadow-card">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#2563EB] text-[11px] font-bold">Khối 02 · Enterprise Core</span>
+                                <i data-lucide="database" class="w-5 h-5 text-[#2563EB]"></i>
+                            </div>
+                            <h3 class="text-lg font-display font-bold text-[#0A0A0A] mb-2">VTmart POS &amp; ERPNext</h3>
+                            <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+                                Lớp dữ liệu nguồn hợp nhất cho Bán lẻ &amp; SME: Bán hàng đa phương thức hoạt động ngoại tuyến (Offline-First), quản lý Kho đa điểm &amp; hạn sử dụng FEFO, Kế toán tự động, P&amp;L thời gian thực và Hóa đơn điện tử từ máy tính tiền.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-[#E5E7EB] text-xs font-medium text-neutral-500">
+                            Nền tảng dữ liệu nguồn sạch cho vận hành số
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between shadow-card">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#0284C7] text-[11px] font-bold">Khối 03 · Agentic System</span>
+                                <i data-lucide="cpu" class="w-5 h-5 text-[#0284C7]"></i>
+                            </div>
+                            <h3 class="text-lg font-display font-bold text-[#0A0A0A] mb-2">Rocket Agent AI &amp; AI Platform</h3>
+                            <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+                                Phát triển từ trợ lý AI lên mô hình <strong>Nhân viên số AI</strong> có mô tả công việc, phân quyền D0–D4, bộ nhớ dài hạn, đối soát bằng chứng thực thi và điểm kiểm soát con người (<em>Human Review</em>), cùng <strong>Rocket Code Studio</strong> &amp; <strong>Ninja AI Program</strong>.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-[#E5E7EB] text-xs font-medium text-neutral-500">
+                            "Dữ liệu biết nói · Quy trình biết chạy · Con người kiểm soát"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. FINAL CTA BANNER ==================== -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+            <div
+                class="max-w-7xl mx-auto rounded-3xl bg-[#0A0A0A] text-white px-6 py-14 sm:px-12 sm:py-18 text-center relative overflow-hidden">
+                <div class="max-w-2xl mx-auto relative z-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-semibold mb-5">
+                        Rocket Global Technology · Kiến tạo nền tảng AI-Office vì cộng đồng người Việt
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight mb-4">
+                        Trải nghiệm Bộ Rocket Office miễn phí ngay hôm nay
+                    </h2>
+                    <p class="text-neutral-400 text-sm sm:text-base mb-8">
+                        Mở ngay các tài liệu <code>.docx, .xlsx, .pptx, .md, .pdf</code> có sẵn trên máy và bắt đầu làm việc cùng trợ lý RocketOffice AI tiếng Việt — cập nhật và bảo hành trọn đời không tính phí.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <button onclick="openDownloadModal()"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-neutral-100 text-[#0A0A0A] font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Tải miễn phí cho Windows (.exe)
+                        </button>
+                        <button onclick="openConsultModal()"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            Liên hệ tư vấn doanh nghiệp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-[#E5E7EB] pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-[#E5E7EB]">
+                <!-- Brand & Offices -->
+                <div class="lg:col-span-5 space-y-3">
+                    <a href="#" class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-md bg-[#0A0A0A] flex items-center justify-center">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 4H14.5C17.5376 4 20 6.46243 20 9.5C20 12.1 18.2 14.25 15.75 14.85L20 20H15.2L11.4 15H9V20H5V4ZM9 7.5V11.5H14C15.1046 11.5 16 10.6046 16 9.5C16 8.39543 15.1046 7.5 14 7.5H9Z"
+                                    fill="#FFFFFF" />
+                            </svg>
+                        </span>
+                        <span class="font-display font-bold text-base text-[#0A0A0A]">RocketOffice · Rocket Global Technology</span>
+                    </a>
+                    <p class="text-xs text-neutral-500 leading-relaxed max-w-md">
+                        Công ty Cổ phần Đầu tư Công nghệ Rocket Global AI — Sáng tạo Bộ Rocket Office với tư duy <em>AI First</em>, hoàn toàn miễn phí phiên bản thông thường, cập nhật và bảo hành trọn đời phục vụ cộng đồng người Việt.
+                    </p>
+                    <div class="pt-1 space-y-1.5 text-xs text-neutral-600">
+                        <div><strong>Văn phòng Hà Nội:</strong> Số 05 Mạc Thị Bưởi, Vĩnh Tuy, Hai Bà Trưng, Hà Nội</div>
+                        <div><strong>Văn phòng Hưng Yên:</strong> Biệt thự San Hô 24-67, KĐT Vinhomes Ocean Park 2, Xã Nghĩa Trụ, Hưng Yên</div>
+                        <div><strong>Ninja AI Training Center:</strong> 24 Lý Thường Kiệt, Hà Nội</div>
+                    </div>
+                </div>
+
+                <!-- Column 1: 6 Phân hệ -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-3">6 Phân hệ AI</h4>
+                    <ul class="space-y-2 text-xs text-neutral-500">
+                        <li><a href="#showcase" onclick="switchShowcaseTab('docs')" class="hover:text-[#0A0A0A]">AI Docs (.docx)</a></li>
+                        <li><a href="#showcase" onclick="switchShowcaseTab('sheets')" class="hover:text-[#0A0A0A]">AI Sheets (.xlsx)</a></li>
+                        <li><a href="#showcase" onclick="switchShowcaseTab('slides')" class="hover:text-[#0A0A0A]">AI Slides (.pptx)</a></li>
+                        <li><a href="#showcase" onclick="switchShowcaseTab('markdown')" class="hover:text-[#0A0A0A]">AI Markdown (.md)</a></li>
+                        <li><a href="#showcase" onclick="switchShowcaseTab('pdf')" class="hover:text-[#0A0A0A]">AI PDF (.pdf)</a></li>
+                        <li><a href="#showcase" onclick="switchShowcaseTab('hq')" class="hover:text-[#0A0A0A]">AI Workspace HQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Hệ sinh thái -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-3">Hệ sinh thái</h4>
+                    <ul class="space-y-2 text-xs text-neutral-500">
+                        <li><a href="#ecosystem" class="hover:text-[#0A0A0A]">Bộ Rocket Office</a></li>
+                        <li><a href="#ecosystem" class="hover:text-[#0A0A0A]">VTmart POS &amp; ERPNext</a></li>
+                        <li><a href="#ecosystem" class="hover:text-[#0A0A0A]">Rocket Agent AI</a></li>
+                        <li><a href="#ecosystem" class="hover:text-[#0A0A0A]">Rocket Code Studio</a></li>
+                        <li><a href="#ecosystem" class="hover:text-[#0A0A0A]">Ninja AI Program</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Liên hệ -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-3">Liên hệ chính thức</h4>
+                    <ul class="space-y-2 text-xs text-neutral-600">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-3.5 h-3.5 text-neutral-400"></i>
+                            <a href="tel:0975064766" class="hover:text-[#0A0A0A] font-medium">0975 064 766</a>
+                            <span class="text-neutral-300">|</span>
+                            <a href="tel:0936730726" class="hover:text-[#0A0A0A] font-medium">0936 730 726</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-3.5 h-3.5 text-neutral-400"></i>
+                            <a href="mailto:contact@rocketai.dev" class="hover:text-[#0A0A0A]">contact@rocketai.dev</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-3.5 h-3.5 text-neutral-400"></i>
+                            <a href="mailto:info@rokg.ai" class="hover:text-[#0A0A0A]">info@rokg.ai</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="globe" class="w-3.5 h-3.5 text-neutral-400"></i>
+                            <a href="https://rokg.ai" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A0A0A]">https://rokg.ai</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+                <span>© 2026 Rocket Global Technology. Bộ Rocket Office — Làm chủ công nghệ, dẫn bước tương lai.</span>
+                <span>Phiên bản Desktop cho Windows 10/11 &amp; macOS</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX MODAL (FULLSCREEN SCREENSHOT ZOOM) ==================== -->
+    <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-8">
+        <div class="relative max-w-6xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl animate-panel">
+            <div class="flex items-center justify-between px-4 py-3 bg-[#F8F9FA] border-b border-[#E5E7EB]">
+                <span id="lightbox-caption" class="text-xs sm:text-sm font-semibold text-[#0A0A0A] truncate pr-4"></span>
+                <button onclick="closeLightbox()" aria-label="Đóng xem ảnh phóng to"
+                    class="p-1.5 rounded-lg text-neutral-500 hover:text-[#0A0A0A] hover:bg-neutral-200/70 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="max-h-[82vh] overflow-auto bg-[#F1F3F5]">
+                <img id="lightbox-img" src="assets/screenshots/01-home.png" alt="Ảnh phóng to RocketOffice" class="w-full h-auto block" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DOWNLOAD MODAL ==================== -->
+    <div id="download-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl border border-[#E5E7EB] max-w-md w-full p-6 shadow-2xl animate-panel">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-md bg-[#0A0A0A] text-white text-xs font-bold flex items-center justify-center">R</span>
+                    <h3 class="font-display font-bold text-lg text-[#0A0A0A]">Tải Bộ Rocket Office</h3>
+                </div>
+                <button onclick="closeDownloadModal()"
+                    class="p-1.5 rounded-lg text-neutral-400 hover:text-[#0A0A0A] hover:bg-[#F8F9FA]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-neutral-600 mb-5 leading-relaxed">
+                Phiên bản thông thường <strong>hoàn toàn miễn phí</strong>, kèm chính sách cập nhật và bảo hành trọn đời không tính phí từ <strong>Rocket Global Technology</strong>.
+            </p>
+            <div class="space-y-3">
+                <button onclick="triggerDownload('RocketOffice-Setup-Windows.exe')"
+                    class="w-full flex items-center justify-between p-4 rounded-xl border border-[#E5E7EB] hover:border-[#0A0A0A] hover:bg-[#F8F9FA] transition-all text-left">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center">
+                            <i data-lucide="monitor" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-[#0A0A0A]">Windows (64-bit)</div>
+                            <div class="text-xs text-neutral-500">Windows 10 / 11 • Bộ cài đặt .exe</div>
+                        </div>
+                    </div>
+                    <i data-lucide="download" class="w-4 h-4 text-neutral-400"></i>
+                </button>
+
+                <button onclick="triggerDownload('RocketOffice-macOS.dmg')"
+                    class="w-full flex items-center justify-between p-4 rounded-xl border border-[#E5E7EB] hover:border-[#0A0A0A] hover:bg-[#F8F9FA] transition-all text-left">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB] text-[#0A0A0A] flex items-center justify-center">
+                            <i data-lucide="laptop" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-[#0A0A0A]">macOS (Apple Silicon &amp; Intel)</div>
+                            <div class="text-xs text-neutral-500">macOS 13+ • Bộ cài đặt .dmg</div>
+                        </div>
+                    </div>
+                    <i data-lucide="download" class="w-4 h-4 text-neutral-400"></i>
+                </button>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E5E7EB] text-[11px] text-neutral-500 flex items-center justify-between">
+                <span>Hỗ trợ kỹ thuật: 0975 064 766</span>
+                <a href="mailto:contact@rocketai.dev" class="text-[#0A0A0A] font-medium hover:underline">contact@rocketai.dev</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ENTERPRISE CONSULTATION MODAL ==================== -->
+    <div id="consult-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl border border-[#E5E7EB] max-w-md w-full p-6 shadow-2xl animate-panel">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-[#0A0A0A]">Tư vấn Doanh nghiệp</h3>
+                    <p class="text-xs text-neutral-500 mt-0.5">Rocket Global Technology · Hotline: 0975 064 766</p>
+                </div>
+                <button onclick="closeConsultModal()"
+                    class="p-1.5 rounded-lg text-neutral-400 hover:text-[#0A0A0A] hover:bg-[#F8F9FA]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleConsultSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-neutral-700 mb-1">Họ và tên</label>
+                    <input type="text" required placeholder="Nguyễn Văn A"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#0A0A0A]" />
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-neutral-700 mb-1">Email công việc / Số điện thoại</label>
+                    <input type="text" required placeholder="ban@congty.vn hoặc 09xx..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#0A0A0A]" />
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-neutral-700 mb-1">Giải pháp quan tâm</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] text-sm bg-white focus:outline-none focus:border-[#0A0A0A]">
+                        <option>Triển khai Bộ Rocket Office cho đội nhóm</option>
+                        <option>Rocket Agent AI (Nhân viên số AI — Sales/CSKH/Ops)</option>
+                        <option>VTmart POS &amp; ERPNext cho Bán lẻ / SME</option>
+                        <option>Đào tạo đội ngũ nội bộ (Ninja AI Program)</option>
+                    </select>
+                </div>
+                <button type="submit"
+                    class="w-full py-2.5 rounded-xl bg-[#0A0A0A] hover:bg-neutral-800 text-white text-sm font-semibold transition-colors">
+                    Gửi yêu cầu khảo sát
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast"
+        class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0A0A0A] text-white text-xs font-medium shadow-xl">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">Thông báo</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ---------- 1. HERO MODE SWITCHER ----------
+        function setHeroMode(mode) {
+            const realView = document.getElementById('hero-real-view');
+            const interactiveView = document.getElementById('hero-interactive-view');
+            const btnReal = document.getElementById('hero-mode-real');
+            const btnInt = document.getElementById('hero-mode-interactive');
+
+            if (mode === 'real') {
+                realView.classList.remove('hidden');
+                interactiveView.classList.add('hidden');
+                btnReal.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#0A0A0A] shadow-sm transition-all flex items-center gap-1.5';
+                btnInt.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:text-[#0A0A0A] transition-all flex items-center gap-1.5';
+            } else {
+                realView.classList.add('hidden');
+                interactiveView.classList.remove('hidden');
+                btnInt.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#0A0A0A] shadow-sm transition-all flex items-center gap-1.5';
+                btnReal.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-neutral-600 hover:text-[#0A0A0A] transition-all flex items-center gap-1.5';
+            }
+            lucide.createIcons();
+        }
+
+        // ---------- 2. INTERACTIVE HERO SANDBOX DATA ----------
+        const recentFilesData = [
+            { name: 'De_xuat_ke_hoach_chuyen_doi_so.docx', type: 'docs', badge: 'W', color: '#2563EB', project: 'Q4 Operations', time: 'Vừa xong', size: '1.1 MB' },
+            { name: 'Bao_cao_so_lieu_kinh_doanh_Q4.xlsx', type: 'sheets', badge: 'X', color: '#16A34A', project: 'Q4 Operations', time: '15 phút trước', size: '820 KB' },
+            { name: 'Trinh_chieu_ra_mat_san_pham.pptx', type: 'slides', badge: 'P', color: '#DC2626', project: 'Default project', time: '2 giờ trước', size: '4.2 MB' },
+            { name: 'Quy_trinh_van_hanh_SOP_v2.md', type: 'markdown', badge: 'M↓', color: '#7C3AED', project: 'Default project', time: 'Hôm qua', size: '96 KB' },
+            { name: 'Brochure_Gioi_Thieu_Rocket_Office.pdf', type: 'pdf', badge: 'PDF', color: '#DC2626', project: 'Q4 Operations', time: '2 ngày trước', size: '1.8 MB' },
+            { name: 'Bien_ban_cuoc_hop_tuan.docx', type: 'docs', badge: 'W', color: '#2563EB', project: 'Default project', time: '3 ngày trước', size: '380 KB' }
+        ];
+
+        let mockupTabs = [
+            { id: 'home', title: 'RocketOffice', active: true, icon: 'home' }
+        ];
+
+        function renderMockupTabs() {
+            const container = document.getElementById('mockup-tabs-container');
+            if (!container) return;
+            container.innerHTML = mockupTabs.map(tab => `
+                <div onclick="activateMockupTab('${tab.id}')" class="flex items-center gap-2 px-3 py-1.5 rounded-t-lg text-xs cursor-pointer transition-colors ${tab.active ? 'bg-white text-[#0A0A0A] font-semibold border-t border-x border-[#E5E7EB]' : 'text-neutral-500 hover:bg-neutral-200/60'}">
+                    <i data-lucide="${tab.icon}" class="w-3.5 h-3.5"></i>
+                    <span class="max-w-[140px] truncate">${tab.title}</span>
+                    ${tab.id !== 'home' ? `<button onclick="closeMockupTab(event, '${tab.id}')" class="ml-1 hover:text-[#DC2626]"><i data-lucide="x" class="w-3 h-3"></i></button>` : ''}
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addMockupTab() {
+            const sampleTabs = [
+                { title: 'De_xuat_ke_hoach.docx', icon: 'file-text' },
+                { title: 'Bao_cao_Q4.xlsx', icon: 'table' },
+                { title: 'AI Workspace HQ', icon: 'sparkles' }
+            ];
+            const pick = sampleTabs[(mockupTabs.length - 1) % sampleTabs.length];
+            const newId = 'tab-' + Date.now();
+            mockupTabs.forEach(t => t.active = false);
+            mockupTabs.push({ id: newId, title: pick.title, active: true, icon: pick.icon });
+            renderMockupTabs();
+            showToast(`Đã mở tab mới: ${pick.title}`);
+        }
+
+        function activateMockupTab(id) {
+            mockupTabs.forEach(t => t.active = (t.id === id));
+            renderMockupTabs();
+        }
+
+        function closeMockupTab(e, id) {
+            e.stopPropagation();
+            mockupTabs = mockupTabs.filter(t => t.id !== id);
+            if (!mockupTabs.some(t => t.active) && mockupTabs.length > 0) {
+                mockupTabs[mockupTabs.length - 1].active = true;
+            }
+            renderMockupTabs();
+        }
+
+        function filterMockupFiles(filterType) {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = 'filter-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-[#0A0A0A] shadow-sm transition-all';
+                } else {
+                    btn.className = 'filter-pill px-3 py-1 rounded-lg text-xs font-medium text-neutral-600 hover:text-[#0A0A0A] transition-all';
+                }
+            });
+
+            const filtered = filterType === 'all'
+                ? recentFilesData
+                : recentFilesData.filter(f => f.type === filterType);
+
+            const metaEl = document.getElementById('recent-files-meta');
+            if (metaEl) metaEl.textContent = `Recent • ${filtered.length} files`;
+
+            const listEl = document.getElementById('mockup-files-list');
+            if (!listEl) return;
+            listEl.innerHTML = filtered.map(file => `
+                <div onclick="jumpToShowcase('${file.type}')" class="flex items-center justify-between px-4 py-3 hover:bg-[#F8F9FA] cursor-pointer transition-colors group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-7 h-7 rounded-lg text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0" style="background-color: ${file.color}">
+                            ${file.badge}
+                        </span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-semibold text-[#0A0A0A] group-hover:text-[#0284C7] truncate">${file.name}</div>
+                            <div class="text-[11px] text-neutral-400">${file.project} • ${file.size}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 flex-shrink-0">
+                        <span class="hidden sm:inline text-[11px] text-neutral-400">${file.time}</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-300 group-hover:text-[#0A0A0A]"></i>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function jumpToShowcase(tabKey) {
+            switchShowcaseTab(tabKey);
+            document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ---------- 3. INTERACTIVE 6-MODULE SHOWCASE (WITH REAL SCREENSHOTS) ----------
+        function buildScreenshotFrame(imgSrc, caption, tabLabel, badgeText, badgeColor) {
+            return `
+                <div class="flex flex-col h-full animate-panel">
+                    <div class="px-4 py-2.5 bg-[#F8F9FA] border-b border-[#E5E7EB] flex items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2 font-semibold text-[#0A0A0A] truncate">
+                            <span class="w-5 h-5 rounded text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0" style="background-color: ${badgeColor}">${badgeText}</span>
+                            <span class="truncate">${tabLabel}</span>
+                            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">Ảnh thực tế từ app</span>
+                        </div>
+                        <button onclick="openLightbox('${imgSrc}', '${caption.replace(/'/g, "\\'")}')"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E5E7EB] hover:border-[#0A0A0A] text-[11px] font-medium text-neutral-700 transition-colors flex-shrink-0">
+                            <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                            Phóng to
+                        </button>
+                    </div>
+                    <div class="flex-1 bg-[#F1F3F5] overflow-hidden flex items-center justify-center">
+                        <img src="${imgSrc}" alt="${caption}"
+                            onclick="openLightbox('${imgSrc}', '${caption.replace(/'/g, "\\'")}')"
+                            class="w-full h-auto block screenshot-zoom" />
+                    </div>
+                </div>
+            `;
+        }
+
+        const showcaseData = {
+            docs: {
+                badge: 'AI Docs • .docx',
+                color: '#2563EB',
+                title: 'Soạn thảo tài liệu thông minh, tích hợp trợ lý AI bên trái',
+                desc: 'Tích hợp sẵn AI Summarize, AI Polish, AI Format trên thanh công cụ cùng bảng gợi ý tiếng Việt để tạo bản nháp ngay trên trang.',
+                tools: ['AI Summarize', 'AI Polish', 'AI Format', 'Theo dõi thay đổi'],
+                bullets: [
+                    'Gợi ý nhanh viết báo cáo tuần theo mẫu, soạn đề xuất từ mục tiêu và tạo biên bản cuộc họp.',
+                    'Trợ lý RocketOffice AI hỗ trợ tiếng Việt với chế độ Tự động và tùy chọn mô hình AI linh hoạt.',
+                    'Mở, chỉnh sửa và lưu trực tiếp tệp chuẩn .docx ngay trên máy tính.'
+                ],
+                screenHTML: buildScreenshotFrame(
+                    'assets/screenshots/02-ai-docs.png',
+                    'RocketOffice AI Docs (.docx) — Thanh công cụ AI Summarize, AI Polish, AI Format và bảng trợ lý RocketOffice AI tiếng Việt',
+                    'RocketOffice Docs — Soạn thảo tài liệu .docx',
+                    'W',
+                    '#2563EB'
+                )
+            },
+            sheets: {
+                badge: 'AI Sheets • .xlsx / .xlsm / .csv',
+                color: '#16A34A',
+                title: 'Làm việc bảng tính với AI Check và AI Analyze trực tiếp',
+                desc: 'Xử lý công thức, định dạng ô, bộ lọc dữ liệu và đặt câu hỏi trực tiếp bằng tiếng Việt cho bảng tính ngay trong cửa sổ ứng dụng.',
+                tools: ['AI Check', 'AI Analyze', 'Recalculate Live', 'Bộ lọc dữ liệu'],
+                bullets: [
+                    'Tích hợp AI Check (AI kiểm tra) và AI Analyze (AI phân tích) ngay trên thanh công cụ và bảng bên trái.',
+                    'Hỏi AI về sổ tính, kiểm tra sai sót công thức và cập nhật dữ liệu trực tiếp theo yêu cầu.',
+                    'Hỗ trợ mở và xử lý trực tiếp các định dạng .xlsx, .xlsm, .xls và .csv.'
+                ],
+                screenHTML: buildScreenshotFrame(
+                    'assets/screenshots/03-ai-sheets.png',
+                    'RocketOffice AI Sheets (.xlsx) — Bảng tính đầy đủ công thức, định dạng ô cùng AI Check và AI Analyze',
+                    'RocketOffice Sheets — Phân tích bảng tính .xlsx',
+                    'X',
+                    '#16A34A'
+                )
+            },
+            slides: {
+                badge: 'AI Slides • .pptx',
+                color: '#DC2626',
+                title: 'Thiết kế bản trình chiếu trực tiếp trên canvas cùng AI',
+                desc: 'Mô tả chủ đề, đối tượng và số trang dự kiến — RocketOffice AI tự động tạo bố cục bản trình chiếu và tinh chỉnh trực quan.',
+                tools: ['Ask AI', 'AI Beautify', 'AI Fact Check', 'AI Image'],
+                bullets: [
+                    'Bộ 4 công cụ AI chuyên sâu trên ribbon: Ask AI, AI Beautify, AI Fact Check và AI Image.',
+                    'Gợi ý nhanh tạo báo cáo dự án theo quý, bài trình chiếu ra mắt sản phẩm hoặc bài giảng đào tạo.',
+                    'Tương thích chuẩn tệp .pptx với đầy đủ thanh công cụ Design, Transitions, Animations và Slide Show.'
+                ],
+                screenHTML: buildScreenshotFrame(
+                    'assets/screenshots/04-ai-slides.png',
+                    'RocketOffice AI Slides (.pptx) — Thiết kế slide với Ask AI, AI Beautify, AI Fact Check và AI Image',
+                    'RocketOffice Slides — Thiết kế bản trình chiếu .pptx',
+                    'P',
+                    '#DC2626'
+                )
+            },
+            markdown: {
+                badge: 'AI Markdown • .md',
+                color: '#7C3AED',
+                title: 'Soạn thảo văn bản cấu trúc gọn nhẹ, tốc độ cao',
+                desc: 'Không gian viết tập trung cho tài liệu kỹ thuật, ghi chú dự án, SOP nội bộ — tích hợp đầy đủ RocketOffice AI để viết mới, dịch thuật và trau chuốt.',
+                tools: ['AI Summarize', 'AI Polish', 'AI Format', 'Dịch thuật & Trau chuốt'],
+                bullets: [
+                    'Viết tài liệu từ đầu, tóm tắt, dịch thuật hoặc trau chuốt toàn bộ nội dung chỉ với một yêu cầu.',
+                    'Thanh định dạng nhanh cho tiêu đề, danh sách, bảng biểu, chèn mã nguồn và liên kết.',
+                    'Lưu trữ chuẩn .md nhẹ gọn, phù hợp cho cả nhân sự văn phòng lẫn đội ngũ kỹ thuật.'
+                ],
+                screenHTML: buildScreenshotFrame(
+                    'assets/screenshots/05-ai-markdown.png',
+                    'RocketOffice AI Markdown (.md) — Soạn thảo văn bản cấu trúc gọn nhẹ cùng trợ lý RocketOffice AI',
+                    'RocketOffice Markdown — Tài liệu cấu trúc .md',
+                    'M↓',
+                    '#7C3AED'
+                )
+            },
+            pdf: {
+                badge: 'AI PDF • .pdf',
+                color: '#DC2626',
+                title: 'Đọc, chỉnh sửa, chuyển đổi và hỏi-đáp tài liệu PDF',
+                desc: 'Đầy đủ bộ công cụ chú thích, chèn/sửa văn bản, chuyển đổi PDF và xuất ảnh kết hợp AI Summarize & AI Key Points để nắm trọng tâm ngay lập tức.',
+                tools: ['AI Summarize', 'AI Key Points', 'Edit & Insert Text', 'PDF Converter'],
+                bullets: [
+                    'Nắm nhanh nội dung tài liệu dài với hai tác vụ tích hợp sẵn: AI Summarize (Tóm tắt) và AI Key Points (Ý chính).',
+                    'Chú thích linh hoạt (Highlight, Underline, Strikethrough), chỉnh sửa văn bản (Edit text), điền biểu mẫu (Fill Form).',
+                    'Tích hợp sẵn PDF Converter và Export images ngay trên thanh công cụ mà không cần phần mềm thứ ba.'
+                ],
+                screenHTML: buildScreenshotFrame(
+                    'assets/screenshots/06-ai-pdf.png',
+                    'RocketOffice AI PDF (.pdf) — Đọc, chú thích, chỉnh sửa văn bản, PDF Converter cùng AI Summarize & AI Key Points',
+                    'RocketOffice PDF — Đọc & xử lý tài liệu .pdf',
+                    'PDF',
+                    '#DC2626'
+                )
+            },
+            hq: {
+                badge: 'AI Workspace & Local • HQ',
+                color: '#0284C7',
+                title: 'Bộ chỉ huy AI (AI Workspace HQ) trên không gian tab thống nhất',
+                desc: 'Quản lý tập trung dự án, tệp gần đây và mở nhanh tài liệu nội bộ (.docx, .xlsx, .xlsm, .pdf…) để điều phối AI làm việc xuyên suốt nhiều tệp.',
+                tools: ['Bộ chỉ huy AI', 'Quản lý Projects', 'Mở file Local', 'Đa tab thống nhất'],
+                bullets: [
+                    'Kết nối ngữ cảnh các tài liệu trong cùng một Project mà không cần copy-paste thủ công.',
+                    'Điều phối quy trình tổng hợp dữ liệu đa định dạng: đọc số liệu từ Sheets, đối chiếu Docs/PDF và tạo đầu ra mới.',
+                    'Mở nhanh mọi tệp cục bộ từ màn hình trung tâm và theo dõi minh bạch từng bước AI thực thi.'
+                ],
+                screenHTML: `
+                    <div class="flex flex-col h-full animate-panel">
+                        <div class="px-4 py-2.5 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2 font-bold text-[#0284C7]">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                AI Workspace HQ — Mô phỏng Bộ chỉ huy AI
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-[#0284C7] text-white text-[10px] font-bold">HQ WORKSPACE</span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+                            <div>
+                                <div class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-2.5">Tài liệu Local đang mở trong cùng Project (3)</div>
+                                <div class="flex flex-wrap gap-2 text-xs">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-green-50 border border-green-200 text-[#16A34A] font-medium">
+                                        <span class="font-bold">X</span> Bao_cao_so_lieu_Q4.xlsx
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-[#2563EB] font-medium">
+                                        <span class="font-bold">W</span> De_xuat_ke_hoach.docx
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-50 border border-red-200 text-[#DC2626] font-medium">
+                                        <span class="font-bold">PDF</span> Tai_lieu_tham_chieu.pdf
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#F8F9FA] border border-[#E5E7EB] rounded-xl p-4 sm:p-5">
+                                <div class="text-xs font-semibold text-[#0A0A0A] mb-3">Thử chọn một tác vụ điều phối đa định dạng:</div>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <button onclick="runHQSimulation('Tổng hợp số liệu từ Sheets & Docs thành dàn ý bản trình chiếu AI Slides')"
+                                        class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#0284C7] text-xs font-medium text-[#0A0A0A] transition-all">
+                                        ⚡ Tổng hợp Sheets + Docs → AI Slides
+                                    </button>
+                                    <button onclick="runHQSimulation('Đối chiếu bảng số liệu Sheets với các ý chính trong tài liệu PDF')"
+                                        class="px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#0284C7] text-xs font-medium text-[#0A0A0A] transition-all">
+                                        🔍 Đối chiếu Sheets &amp; PDF
+                                    </button>
+                                </div>
+                                <div id="hq-sim-output"
+                                    class="space-y-2 text-xs bg-white rounded-lg border border-[#E5E7EB] p-4 min-h-[120px]">
+                                    <div class="text-neutral-400 italic">Bấm một nút tác vụ phía trên để xem luồng xử lý đa tài liệu của Bộ chỉ huy AI (AI Workspace HQ)...</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-[#E5E7EB] text-xs text-neutral-500">
+                                <span>Truy cập trực tiếp từ nút <strong>AI Workspace HQ</strong> trên màn hình trung tâm</span>
+                                <button onclick="openLightbox('assets/screenshots/01-home.png', 'Màn hình trung tâm RocketOffice với nút truy cập nhanh AI Workspace HQ')"
+                                    class="text-[#0284C7] font-semibold hover:underline">Xem vị trí trên app</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function switchShowcaseTab(tabKey) {
+            const data = showcaseData[tabKey];
+            if (!data) return;
+
+            document.querySelectorAll('.showcase-tab').forEach(btn => {
+                if (btn.dataset.tab === tabKey) {
+                    btn.className = 'showcase-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-sm transition-all whitespace-nowrap';
+                } else {
+                    btn.className = 'showcase-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-neutral-700 hover:border-neutral-400 transition-all whitespace-nowrap';
+                }
+            });
+
+            document.getElementById('showcase-info').innerHTML = `
+                <div class="animate-panel flex flex-col justify-between h-full">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold mb-4" style="background-color: ${data.color}15; color: ${data.color}">
+                            ${data.badge}
+                        </span>
+                        <h3 class="text-xl font-display font-bold text-[#0A0A0A] leading-snug mb-3">${data.title}</h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed mb-5">${data.desc}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            ${data.tools.map(t => `<span class="px-2.5 py-1 rounded-md bg-[#F8F9FA] border border-[#E5E7EB] text-[11px] font-semibold text-neutral-700">${t}</span>`).join('')}
+                        </div>
+                        <ul class="space-y-3 text-sm text-neutral-700">
+                            ${data.bullets.map(b => `
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: ${data.color}"></i>
+                                    <span>${b}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-[#E5E7EB]">
+                        <button onclick="openDownloadModal()" class="w-full py-2.5 rounded-xl bg-[#F8F9FA] hover:bg-neutral-100 border border-[#E5E7EB] text-xs font-semibold text-[#0A0A0A] transition-colors flex items-center justify-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            Trải nghiệm miễn phí trên máy tính
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('showcase-screen').innerHTML = data.screenHTML;
+            lucide.createIcons();
+        }
+
+        // HQ Step-by-Step Simulation
+        let hqTimer1, hqTimer2;
+        function runHQSimulation(commandText) {
+            clearTimeout(hqTimer1);
+            clearTimeout(hqTimer2);
+            const output = document.getElementById('hq-sim-output');
+            if (!output) return;
+
+            output.innerHTML = `
+                <div class="font-semibold text-[#0A0A0A] mb-2">Yêu cầu: "${commandText}"</div>
+                <div class="flex items-center gap-2 text-[#0284C7]">
+                    <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
+                    <span>Bước 1/3: Đang đọc cấu trúc dữ liệu từ các tệp cục bộ trong Project...</span>
+                </div>
+            `;
+            lucide.createIcons();
+
+            hqTimer1 = setTimeout(() => {
+                output.innerHTML = `
+                    <div class="font-semibold text-[#0A0A0A] mb-2">Yêu cầu: "${commandText}"</div>
+                    <div class="flex items-center gap-2 text-emerald-600"><i data-lucide="check" class="w-3.5 h-3.5"></i> Bước 1/3: Đã trích xuất dữ liệu từ Sheets, Docs và PDF.</div>
+                    <div class="flex items-center gap-2 text-[#0284C7]"><i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Bước 2/3: Đang đối chiếu ngữ cảnh và tổng hợp cấu trúc đầu ra...</div>
+                `;
+                lucide.createIcons();
+            }, 850);
+
+            hqTimer2 = setTimeout(() => {
+                output.innerHTML = `
+                    <div class="font-semibold text-[#0A0A0A] mb-2">Yêu cầu: "${commandText}"</div>
+                    <div class="flex items-center gap-2 text-emerald-600"><i data-lucide="check" class="w-3.5 h-3.5"></i> Bước 1/3: Đã trích xuất dữ liệu từ Sheets, Docs và PDF.</div>
+                    <div class="flex items-center gap-2 text-emerald-600"><i data-lucide="check" class="w-3.5 h-3.5"></i> Bước 2/3: Đã tổng hợp và kiểm tra chéo thông tin.</div>
+                    <div class="flex items-center gap-2 text-emerald-700 font-semibold mt-1"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Hoàn tất! Kết quả đã sẵn sàng mở trên tab kế tiếp trong cùng cửa sổ RocketOffice.</div>
+                `;
+                lucide.createIcons();
+            }, 1800);
+        }
+
+        // ---------- 4. LIGHTBOX, MODALS, MOBILE MENU & TOAST ----------
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption || 'RocketOffice Desktop';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function openDownloadModal() {
+            const m = document.getElementById('download-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeDownloadModal() {
+            const m = document.getElementById('download-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function triggerDownload(fileName) {
+            closeDownloadModal();
+            showToast(`Đang chuẩn bị tải xuống ${fileName} (Bản miễn phí trọn đời)...`);
+        }
+
+        function openConsultModal() {
+            const m = document.getElementById('consult-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeConsultModal() {
+            const m = document.getElementById('consult-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function handleConsultSubmit(e) {
+            e.preventDefault();
+            closeConsultModal();
+            showToast('Đã ghi nhận yêu cầu! Đội ngũ Rocket Global Technology sẽ liên hệ sớm nhất.');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        }
+
+        // Close modals on backdrop click or Escape key
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'download-modal') closeDownloadModal();
+            if (e.target.id === 'consult-modal') closeConsultModal();
+            if (e.target.id === 'lightbox-modal') closeLightbox();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeDownloadModal();
+                closeConsultModal();
+            }
+        });
+
+        // ---------- INITIALIZE ON LOAD ----------
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMockupTabs();
+            filterMockupFiles('all');
+            switchShowcaseTab('docs');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>
